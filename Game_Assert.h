@@ -1,5 +1,6 @@
 ﻿#pragma once
 
+#ifndef GAME_ASSERT(condition)
 #if defined(_DEBUG)
 #define GAME_ASSERT(condition)                                      \
     do																\
@@ -11,4 +12,5 @@
     } while (false)
 #else
 #define GAME_ASSERT(condition)
+#endif
 #endif
