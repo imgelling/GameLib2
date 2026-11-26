@@ -244,6 +244,7 @@ namespace game
 
 	inline bool Engine::geIsUsing(const uint32_t renderer) const
 	{
+		(void)renderer;
 #if defined(GAME_OPENGL)
 		if ((renderer == 1) && (_attributes.RenderingAPI == RenderAPI::OpenGL))
 			return true;

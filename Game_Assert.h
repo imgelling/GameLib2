@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#ifndef GAME_ASSERT(condition)
+#if !defined(GAME_ASSERT)
 #if defined(_DEBUG)
 #define GAME_ASSERT(condition)                                      \
     do																\
