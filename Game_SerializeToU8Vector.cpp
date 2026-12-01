@@ -14,37 +14,25 @@ namespace game
 	
 	SerializeToU8Vector::SerializeToU8Vector()
 	{
-		// TODO : don't like max_packet, allow to make own size
-		//_data = new uint8_t[game::IOCP::Network::MAX_PACKET_SIZE];
 		ClearData();
 	}
 	SerializeToU8Vector::~SerializeToU8Vector()
 	{
-		//if (_data) delete[] _data;
-		//_data = nullptr;
-		_dataWritePosition = 0;// nullptr;
-		_dataReadPosition = 0;// nullptr;
+		_dataWritePosition = 0;
+		_dataReadPosition = 0;
 		_dataLength = 0;
 
 	}
 	SerializeToU8Vector::SerializeToU8Vector(const std::vector<uint8_t>& vec)
 	{
-		//(void)vec;
-////		_data = new uint8_t[game::IOCP::Network::MAX_PACKET_SIZE];
-//		ClearData();
-//		memcpy(_data, vec.data(), vec.size());
-//		_dataLength = (uint32_t)vec.size();
-//		_dataReadPosition = 0;// _data;
-//		_dataWritePosition = vec.size();// (_data + vec.size());
 		_data.assign(vec.begin(), vec.end());
 		_dataLength = _data.size();
-		_dataWritePosition = _dataLength;// nullptr;
-		_dataReadPosition = 0;// nullptr;
+		_dataWritePosition = _dataLength;
+		_dataReadPosition = 0;
 	}
 
 	void SerializeToU8Vector::GetVector(std::vector<uint8_t>& ret)
 	{
-		//ret.assign(_data, _data + _dataLength);
 		ret.assign(_data.begin(), _data.end());
 	}
 
@@ -60,7 +48,7 @@ namespace game
 
 	inline bool SerializeToU8Vector::CheckValidSize(size_t size) const
 	{
-		bool check = _GetPeekSizeCheck(size);
+		const bool check = _GetPeekSizeCheck(size);
 		GAME_ASSERT(check);
 		return check;
 	}
@@ -473,23 +461,8 @@ namespace game
 
 	inline bool SerializeToU8Vector::_GetPeekSizeCheck(const size_t size) const
 	{
-		return size <= _dataLength ? true : false;
+		return (size <= _dataLength);// ? true : false;
 	}
-
-	//bool SerializeToU8Vector::_AddSizeCheck(const size_t size) const
-	//{
-	//	//return (_dataLength + size) <= game::IOCP::Network::MAX_PACKET_SIZE ? true : false;
-	//	return true;
-	//}
-	//#else
-	//		const bool Packet::_GetPeekSizeCheck(const size_t size) const
-	//		{
-	//			return size > _dataLength ? false : true;
-	//		}
-	//		const bool Packet::_AddSizeCheck(const size_t size) const
-	//		{
-	//			return (_dataLength + size) > MAX_PACKET_SIZE ? false : true;
-	//		}
 
 	void SerializeToU8Vector::_IncreaseReadPos(const uint64_t amount)
 	{
